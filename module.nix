@@ -24,7 +24,7 @@ in
     };
     plugins = mkOption {
       inherit (settingsFormat) type;
-      description = ''Plugins and plugin settings for fauxmo. Example: <https://github.com/n8henrie/fauxmo/blob/master/config-sample.json>'';
+      description = "Plugins and plugin settings for fauxmo. Example: <https://github.com/n8henrie/fauxmo/blob/master/config-sample.json>";
       default = { };
     };
     secretsFile = mkOption {
@@ -68,7 +68,7 @@ in
         allowedUDPPorts = [
           1900
         ];
-        allowedTCPPorts = builtins.concatMap (plugin: builtins.map (d: d.port) plugin.DEVICES) (
+        allowedTCPPorts = builtins.concatMap (plugin: map (d: d.port) plugin.DEVICES) (
           builtins.attrValues cfg.plugins
         );
       };
